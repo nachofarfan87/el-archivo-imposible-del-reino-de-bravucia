@@ -1,0 +1,57 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwbbin80oo1kv"]
+
+[ext_resource type="Script" uid="uid://cghjpsg7vtp2b" path="res://scripts/interactables/InteractiveObject.gd" id="1_k222l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxvis"]
+size = Vector2(1151.5, 648.5)
+
+[node name="OfficeAldo" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+
+[node name="Inbox" type="Area2D" parent="." groups=["interactive"]]
+script = ExtResource("1_k222l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Inbox"]
+position = Vector2(576.25, 323.75)
+shape = SubResource("RectangleShape2D_rxvis")
+
+[node name="Icon" type="Sprite2D" parent="Inbox"]
+
+[node name="Door" type="Area2D" parent="." groups=["interactive"]]
+script = ExtResource("1_k222l")
+
+[node name="Icon" type="Sprite2D" parent="Door"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+position = Vector2(576.25, 323.75)
+shape = SubResource("RectangleShape2D_rxvis")
+
+[node name="Desk" type="Area2D" parent="." groups=["interactive"]]
+script = ExtResource("1_k222l")
+
+[node name="Icon" type="Sprite2D" parent="Desk"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Desk"]
+position = Vector2(576.25, 323.75)
+shape = SubResource("RectangleShape2D_rxvis")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+
+[node name="DialoguePanel" type="Panel" parent="DialogueLayer"]
+offset_left = 559.0
+offset_top = 480.0
+offset_right = 599.0
+offset_bottom = 520.0
+
+[node name="CharacterLabel" type="Label" parent="DialogueLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="TextLabel" type="Label" parent="DialogueLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="OptionsContainer" type="VBoxContainer" parent="DialogueLayer"]
+offset_right = 40.0
+offset_bottom = 40.0

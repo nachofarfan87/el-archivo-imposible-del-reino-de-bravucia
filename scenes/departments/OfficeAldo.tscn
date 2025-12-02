@@ -1,0 +1,86 @@
+[gd_scene load_steps=9 format=3 uid="uid://rxhmpnt6on0j"]
+
+[ext_resource type="Texture2D" uid="uid://bx0cduwghlnlg" path="res://polifolli-office-fin.jpg" id="1_j2e8m"]
+[ext_resource type="Script" uid="uid://chi61lbnbu3ei" path="res://scripts/OfficeAldo.gd" id="1_pfk6f"]
+[ext_resource type="Script" uid="uid://dlprj1wn2mbcj" path="res://scripts/interactables/Interactable.gd" id="3_r15oi"]
+[ext_resource type="Script" uid="uid://dw8yfqkpb4022" path="res://scripts/systems/DialogueManager.gd" id="4_e82ps"]
+[ext_resource type="PackedScene" uid="uid://c4y22cwjffap7" path="res://scenes/characters/aldo.tscn" id="5_r15oi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mnmxk"]
+size = Vector2(53, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3eq7c"]
+size = Vector2(331, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2e8m"]
+size = Vector2(79.75, 342)
+
+[node name="OfficeAldo" type="Node2D"]
+script = ExtResource("1_pfk6f")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(575.5, 325.00003)
+scale = Vector2(0.5984374, 0.59814817)
+texture = ExtResource("1_j2e8m")
+
+[node name="Inbox" type="Area2D" parent="." node_paths=PackedStringArray("interaction_point") groups=["interactive"]]
+script = ExtResource("3_r15oi")
+interaction_point = NodePath("interaction_point")
+interaction_id = "inbox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Inbox"]
+position = Vector2(469, 374)
+shape = SubResource("RectangleShape2D_mnmxk")
+
+[node name="Icon" type="Sprite2D" parent="Inbox"]
+
+[node name="interaction_point" type="Node2D" parent="Inbox"]
+
+[node name="Desk" type="Area2D" parent="." node_paths=PackedStringArray("interaction_point") groups=["interactive"]]
+script = ExtResource("3_r15oi")
+interaction_point = NodePath("interaction_point")
+interaction_id = "desk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Desk"]
+position = Vector2(514.5, 461)
+shape = SubResource("RectangleShape2D_3eq7c")
+
+[node name="Icon" type="Sprite2D" parent="Desk"]
+
+[node name="interaction_point" type="Node2D" parent="Desk"]
+
+[node name="Door" type="Area2D" parent="." node_paths=PackedStringArray("interaction_point") groups=["interactive"]]
+script = ExtResource("3_r15oi")
+interaction_point = NodePath("interaction_point")
+interaction_id = "door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+position = Vector2(146, 327)
+shape = SubResource("RectangleShape2D_j2e8m")
+
+[node name="Icon" type="Sprite2D" parent="Door"]
+
+[node name="interaction_point" type="Node2D" parent="Door"]
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+
+[node name="DialoguePanel" type="Panel" parent="DialogueLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_e82ps")
+
+[node name="OptionsContainer" type="VBoxContainer" parent="DialogueLayer/DialoguePanel"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 89.0
+offset_right = 108.0
+offset_bottom = 139.0
+
+[node name="CharacterLabel" type="Label" parent="DialogueLayer/DialoguePanel/OptionsContainer"]
+layout_mode = 2
+
+[node name="TextLabel" type="Label" parent="DialogueLayer/DialoguePanel/OptionsContainer"]
+layout_mode = 2
+
+[node name="Aldo" parent="." instance=ExtResource("5_r15oi")]
+position = Vector2(993, 541)

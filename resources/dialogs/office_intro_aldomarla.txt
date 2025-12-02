@@ -1,0 +1,14 @@
+ID: office_intro_marla_notice_01
+Personaje: Aldo
+Texto: Hmm... una nueva notificación en mi bandeja de entrada.
+Opciones:
+
+ID: office_intro_marla_notice_02
+Personaje: Aldo
+Texto: ¿"Marla Pergamino: estado legal actualizado a... inexistente"?
+Opciones:
+
+ID: office_intro_marla_notice_03
+Personaje: Aldo
+Texto: Eso no tiene ningún sentido. Marla estaba aquí ayer... y me regañó por usar tinta azul.
+Opciones:

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4y22cwjffap7"]
+
+[ext_resource type="Script" uid="uid://deegcxugysinh" path="res://scripts/characters/Aldo.gd" id="1_mnm2t"]
+
+[sub_resource type="Gradient" id="Gradient_mnm2t"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yu2gm"]
+gradient = SubResource("Gradient_mnm2t")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_30x35"]
+radius = 56.0
+height = 182.0
+
+[node name="Aldo" type="CharacterBody2D"]
+position = Vector2(83, 29)
+script = ExtResource("1_mnm2t")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.999939, -2)
+scale = Vector2(1.6250008, 2.703125)
+texture = SubResource("GradientTexture2D_yu2gm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_30x35")

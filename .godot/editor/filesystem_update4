@@ -1,0 +1,3 @@
+res://scenes/departments/OfficeAldo.tscn
+res://scripts/OfficeAldo.gd
+res://scripts/interactables/Interactable.gd

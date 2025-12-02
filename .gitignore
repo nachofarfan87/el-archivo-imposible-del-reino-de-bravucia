@@ -1,0 +1,25 @@
+# --- Godot ---
+.import/
+export.cfg
+export_presets.cfg
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+
+# --- Temporales ---
+*.tmp
+*.temp
+
+# --- Cachés de Godot 4 ---
+*.translation
+*.shader_cache
+
+# --- Builds ---
+/build/
+/bin/
+/dist/
+
+# --- Archivos de usuario ---
+*.log
+*.cfg
