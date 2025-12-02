@@ -23,3 +23,5 @@ Thumbs.db
 # --- Archivos de usuario ---
 *.log
 *.cfg
+
+.godot/
